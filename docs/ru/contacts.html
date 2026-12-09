@@ -171,15 +171,10 @@
   <section class="container request" id="request">
     <div class="request-grid">
       <div>
-        <span class="kicker">Заявка</span>
-        <h2>Напишите нам</h2>
-        <p>Расскажите о вашей лодке, моторе и задаче. Мы отвечаем по почте, обычно в течение одного рабочего дня.</p>
-        <ul class="request-points">
-          <li>Продукция и цены</li>
-          <li>Внедрение на вашу платформу</li>
-          <li>Разработка с нуля</li>
-          <li>Техподдержка и дилерство</li>
-        </ul>
+        <h2>Напишите нам напрямую</h2>
+        <p>Чтобы узнать цену и совместимость, укажите модель лодки, двигатель и ЭБУ.</p>
+        <p><a class="btn btn-light" href="mailto:info@ailuohai-tech.com" id="direct-email">Открыть письмо</a></p>
+        <p>Адрес для вашей почты: <a href="mailto:info@ailuohai-tech.com" style="color: inherit; text-decoration: underline;">info@ailuohai-tech.com</a></p>
       </div>
       <form class="request-form" action="https://formsubmit.co/65bc9704896cb3d179cc656edbe47365" method="POST">
         <input type="hidden" name="_subject" value="Заявка с сайта ailuohai-tech.com (RU)">
@@ -204,7 +199,7 @@
         </label>
         <label>Сообщение<textarea name="message" rows="5" required></textarea></label>
         <button class="btn btn-dark" type="submit">Отправить заявку</button>
-        <p class="form-note">Заявка приходит к нам на почту через сервис FormSubmit.</p>
+        <p class="form-note">Запасной способ связи через FormSubmit. Сервис может попросить подтвердить, что вы человек.</p>
       </form>
     </div>
   </section>
@@ -244,6 +239,8 @@
     if (!m || !sel) return;
     var want = decodeURIComponent(m[1].replace(/\+/g, ' '));
     Array.prototype.forEach.call(sel.options, function (o) { if (o.value === want || o.text === want) sel.value = o.value; });
+    var directEmail = document.getElementById('direct-email');
+    if (directEmail && sel.value === 'Dash-6.8') directEmail.setAttribute('href', "mailto:info@ailuohai-tech.com?subject=Dash-6.8%20%E2%80%94%20%D1%86%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%0D%0A%0D%0A%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Dash-6.8.%0D%0A%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%20%D0%BB%D0%BE%D0%B4%D0%BA%D0%B8%3A%0D%0A%D0%9C%D0%BE%D1%82%D0%BE%D1%80%20%D0%B8%20%D0%AD%D0%91%D0%A3%3A%0D%0A%D0%93%D0%BE%D1%80%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8%3A%0D%0A");
   })();
   </script>
   <a class="fab" href="contacts.html#request" title="Написать нам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Написать нам</span></a>
