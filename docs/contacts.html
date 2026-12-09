@@ -78,11 +78,14 @@
     .request-form input, .request-form select, .request-form textarea { font: inherit; font-size: 15px; color: #111; background: #fff; border: 0; border-radius: 10px; padding: 11px 12px; }
     .request-form input:focus, .request-form select:focus, .request-form textarea:focus { outline: 3px solid #e8661a; }
     .request-form .btn { justify-self: start; border: 0; cursor: pointer; background: #e8661a; }
+    .request-form .btn:disabled { opacity: .7; cursor: wait; }
+    .request-form [hidden], .request-form .form-note:empty { display: none; }
     .request-form .btn:hover { background: #cf5712; }
     .request-form .form-note { font-size: 12px; color: #9a9ba3; margin: 0; }
     .hp { position: absolute; left: -9999px; }
     @media (max-width: 980px) { .request-grid { grid-template-columns: 1fr; padding: 22px; } }
   </style>
+  <script src="/assets/contact-form.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -181,7 +184,7 @@
           <li>Technical support and dealership</li>
         </ul>
       </div>
-      <form class="request-form" action="https://formsubmit.co/65bc9704896cb3d179cc656edbe47365" method="POST">
+      <form class="request-form" data-async-request action="https://formsubmit.co/65bc9704896cb3d179cc656edbe47365" method="POST">
         <input type="hidden" name="_subject" value="Request from ailuohai-tech.com">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://ailuohai-tech.com/thanks.html">
@@ -204,7 +207,11 @@
         </label>
         <label>Message<textarea name="message" rows="5" required></textarea></label>
         <button class="btn btn-dark" type="submit">Send request</button>
-        <p class="form-note">The form is delivered to our email through the FormSubmit service.</p>
+        <p class="form-note" role="status"
+           data-sending="Sending your request…"
+           data-timeout="The service did not confirm your request within 10 seconds. Your message is still in the form."
+           data-failed="The service did not confirm your request. Your message is still in the form."></p>
+        <a class="btn btn-light" data-request-email href="mailto:info@ailuohai-tech.com" hidden>Open an email with your message</a>
       </form>
     </div>
   </section>
