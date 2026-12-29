@@ -9,6 +9,13 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const toggle = $('.ds-toggle'), side = $('.ds-side');
+  const pinout = side && side.querySelector('a[href$="gdi8-pinout.html"]');
+  if (pinout) {
+    const engines = document.createElement('a');
+    engines.href = pinout.href.replace('gdi8-pinout.html', 'gdi8-engines.html');
+    engines.textContent = L('Моторы', 'Engines');
+    pinout.after(engines);
+  }
   if (toggle) toggle.addEventListener('click', () => {
     const open = side.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -18,6 +25,16 @@
 
   const input = $('#ds-q'), box = $('#ds-res'), root = document.body.dataset.root || '';
   if (input && window.DOCS_INDEX) {
+    // The engine atlas lives outside the generated documentation tree.
+    const atlasPath = '../gdi8-engines.html';
+    if (!window.DOCS_INDEX.some(page => page.u === atlasPath)) {
+      window.DOCS_INDEX.push({
+        t: L('Моторы · GM LT1 6.2 · Атлас разъёмов', 'Engines · GM LT1 6.2 · Connector atlas'),
+        u: atlasPath,
+        x: L('Распиновка жгута, катушки, датчики, форсунки', 'Harness pinout, coils, sensors, injectors') +
+          ' J1 J2 J3 X106 X130 X160 X161 TMAP B68A B68B B26 B35 B36 G13-X1 C11 C12 C15 Q38 M64-X1'
+      });
+    }
     const render = () => {
       const q = input.value.trim().toLowerCase();
       if (q.length < 2) { box.classList.remove('on'); box.innerHTML = ''; return; }

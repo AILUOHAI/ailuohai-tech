@@ -3,6 +3,17 @@
    current section; on narrow screens a row of links under the header. Content sections that should
    make room for the card carry the class rail-pad. Work is done only on scroll, resize and step changes. */
 (function () {
+  // Keep the link on both generated ECU pinout pages after regeneration.
+  if (/\/gdi8-pinout\.html$/.test(location.pathname)) {
+    var actions = document.querySelector('.product-hero .actions-row');
+    if (actions && !actions.querySelector('a[href="gdi8-engines.html"]')) {
+      var engines = document.createElement('a');
+      engines.className = 'btn btn-dark btn-big';
+      engines.href = 'gdi8-engines.html';
+      engines.textContent = document.documentElement.lang === 'ru' ? 'Моторы' : 'Engines';
+      actions.appendChild(engines);
+    }
+  }
   var secs = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
   var header = document.querySelector('.site-header');
   if (secs.length < 2 || !header) return;
