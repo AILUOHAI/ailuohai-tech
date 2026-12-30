@@ -29,15 +29,7 @@
   <!-- /Yandex.Metrika counter -->
   <!-- /seo -->
   <link rel="stylesheet" href="../assets/style.css?v=20261023b">
-  <style>
-    .services-home h2 { font-size: 44px; letter-spacing: -.04em; margin: 0 0 8px; }
-    .services-lead { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-    .services-grid div { background: #1b1c20; color: #fff; border-radius: 16px; padding: 20px; }
-    .services-grid b { display: block; font-size: 18px; margin-bottom: 6px; color: #f07a2e; }
-    .services-grid span { color: #c9cad0; font-size: 15px; }
-    @media (max-width: 980px) { .services-grid { grid-template-columns: 1fr; } .services-home h2 { font-size: 32px; } }
-  </style>
+  <link rel="stylesheet" href="../assets/home.css">
 </head>
 <body>
   <header class="site-header">
@@ -45,7 +37,7 @@
       <a class="brand" href="index.html">AILUOHAI-TECH</a>
       <nav class="nav">
         <a href="index.html#products">Продукты</a>
-        <a href="test-platform.html">Испытательная платформа</a>
+        <a href="test-platform.html"><span class="home-long">Испытательная платформа</span><span class="home-short">Испытания</span></a>
         <a href="downloads.html">Загрузки</a>
         <a href="contacts.html">Контакты</a>
         <a class="lang" href="../index.html" hreflang="en" lang="en" title="English version">EN</a>
@@ -53,87 +45,88 @@
     </div>
   </header>
 
-  <section class="hero">
-    <img src="../img/LOdka.png" alt="Аэролодка AILUOHAI" loading="lazy">
-    <div class="container hero-content">
-      <h1>Интеллектуальные системы управления для водной и внедорожной техники</h1>
-      <p>Одна команда проектирует, производит и настраивает блоки управления двигателем, приборные панели и системы питания, работающие как единое целое, — для аэролодок, водной и внедорожной техники.</p>
-      <div class="actions">
-        <a class="btn btn-dark" href="#products">Продукты</a>
-        <a class="btn btn-ghost" href="downloads.html">Загрузки</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="products">
-    <div class="container">
-      <div class="product-row">
-        <div class="text copy">
-          <h2>Приборная панель Dash-6.8 для аэролодок</h2>
-          <p>Судовая приборная панель с крупным читаемым интерфейсом, Wi‑Fi, подключением по CAN и настраиваемыми экранами оборотов, температуры, давления, топлива и диагностики.</p>
-          <a class="btn btn-dark" href="dash-6-8.html">Посмотреть Dash-6.8</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="../img/Dash6.8_1.png" alt="Dash-6.8" loading="lazy">
+  <main>
+    <section class="home-intro">
+      <div class="container home-stage">
+        <div class="home-copy">
+          <div class="home-label">Бортовые системы</div>
+          <h1>Электроника<br>для аэролодок</h1>
+          <p>Выпускаем блоки управления двигателем и приборные панели. Изготавливаем жгуты и настраиваем систему под ваш мотор.</p>
+          <div class="home-links">
+            <a class="btn" href="#products">Каталог <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a href="contacts.html?topic=Integration+into+my+platform#request">Уточнить совместимость</a>
           </div>
         </div>
-      </div>
-
-      <div class="product-row reverse">
-        <div class="text copy">
-          <h2>Cat-GDI4</h2>
-          <p>Блок управления двигателем для аэролодок и судов специального назначения: рассчитан на сильную вибрацию, влагу и полную интеграцию с бортовой электроникой.</p>
-          <a class="btn btn-dark" href="ecu-cat-gdi4.html">Подробнее</a>
+        <div class="home-boat">
+          <fieldset>
+            <legend>Вид аэролодки</legend>
+            <input id="model" type="radio" name="boat" checked><label for="model">Модель</label>
+            <input id="workshop" type="radio" name="boat"><label for="workshop">В мастерской</label>
+            <div class="home-views">
+              <img src="../img/boat-hero.webp" alt="Трёхмерная модель аэролодки" fetchpriority="high">
+              <img src="../img/LOdka.png" alt="Аэролодка в мастерской" fetchpriority="low">
+            </div>
+          </fieldset>
         </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="../img/GDI-4.png" alt="Cat-GDI4" loading="lazy">
+      </div>
+    </section>
+    <section class="container home-products" id="products">
+      <div class="home-heading">
+        <h2>Продукты</h2>
+        <a href="downloads.html">BrainBus и прошивки <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="home-grid">
+        <a class="home-device" href="dash-6-8.html">
+          <div><img src="../img/Dash6.8_1.png" alt="" loading="lazy"></div>
+          <h3>Dash-6.8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>Судовая приборная панель с CAN и Wi-Fi. Настраиваемые экраны и предупреждения.</p>
+        </a>
+        <a class="home-device" href="ecu-cat-gdi4.html">
+          <div><img src="../img/GDI-4.png" alt="" loading="lazy"></div>
+          <h3>Cat-GDI4 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>ЭБУ для двигателей с непосредственным впрыском. Автостарт и диагностика по CAN.</p>
+        </a>
+        <a class="home-device" href="ecu-cat-gdi8.html">
+          <div><img src="../img/GDI-8-render.webp" alt="" loading="lazy"><span>В разработке</span></div>
+          <h3>Cat-GDI8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>ЭБУ для V8 с прямым впрыском и впрыском во впускной коллектор.</p>
+        </a>
+        <a class="home-device" href="cat-mpi8.html">
+          <div><img src="../img/MPI-8.png" alt="" loading="lazy"></div>
+          <h3>Cat-MPI8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>ЭБУ для двигателей с распределённым впрыском. Калибровка через BrainBus.</p>
+        </a>
+      </div>
+    </section>
+    <section class="container">
+      <div class="home-lt">
+        <div>
+          <div class="home-label">Cat-GDI8 / Моторы</div>
+          <h2>GM LT1 6.2 V8</h2>
+          <p>Посмотрите, как жгут проходит по двигателю. На интерактивной схеме можно выбрать любой из 27 разъёмов и проследить цепь до второго контакта.</p>
+          <div class="home-links">
+            <a class="btn btn-dark" href="gdi8-engines.html">Обзор двигателя <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a href="gdi8-lt1-pinout.html">Распиновка и схемы</a>
           </div>
         </div>
+        <img src="../img/lt1/engine.webp" alt="Моторный жгут и Cat-GDI8 на LT1" loading="lazy">
       </div>
-
-      <div class="product-row">
-        <div class="text copy">
-          <h2>Cat-GDI8</h2>
-          <p>Блок управления для V8 с гибридным впрыском: 8 форсунок прямого впрыска и 8 во впуск, четыре фазовращателя, быстрый старт и настройка по Ethernet через BrainBus. В разработке.</p>
-          <a class="btn btn-dark" href="ecu-cat-gdi8.html">Подробнее</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="../img/GDI-8-render.webp" alt="Корпус Cat-GDI8 с четырьмя 35-контактными разъёмами" loading="lazy">
-          </div>
-        </div>
-      </div>
-
-      <div class="product-row reverse">
-        <div class="text copy">
-          <h2>Cat-MPI8</h2>
-          <p>Блок управления распределённым впрыском для судовых двигателей и техники специального назначения: стабильная работа, гибкая калибровка и интеграция в экосистему BrainBus.</p>
-          <a class="btn btn-dark" href="cat-mpi8.html">Подробнее</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="../img/MPI-8.png" alt="Cat-MPI8" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
   <section class="section services-home" id="services">
     <div class="container">
-      <h2>Не только продукция</h2>
-      <p class="services-lead">Мы разрабатываем электронику для аэролодок и ведём ваш проект от идеи до воды.</p>
+      <h2>Разработка и настройка</h2>
+      <p class="services-lead">Укажите модель двигателя и расскажите, какие параметры хотите видеть на экране. Поможем подобрать оборудование и спланировать подключение.</p>
       <div class="services-grid">
         <div><b>Наша продукция</b><span>Приборные панели, блоки управления двигателем, управление питанием и программа BrainBus.</span></div>
         <div><b>Внедрение на вашу платформу</b><span>Адаптируем наши системы под вашу лодку и мотор и сопровождаем настройку и калибровку.</span></div>
         <div><b>Разработка с нуля</b><span>Электроника для вашей аэролодки по вашему описанию.</span></div>
       </div>
-      <p><a class="btn btn-dark" href="contacts.html">Обсудить проект</a> <a class="btn btn-light" href="test-platform.html">Наша испытательная платформа</a></p>
+      <p class="home-links"><a class="btn btn-dark" href="contacts.html#request">Обсудить проект</a> <a class="btn btn-light" href="test-platform.html">Наша испытательная платформа</a></p>
     </div>
   </section>
 
+  </main>
   <footer class="footer" id="contact">
     <div class="container footer-grid">
       <div>

@@ -29,15 +29,7 @@
   <!-- /Yandex.Metrika counter -->
   <!-- /seo -->
   <link rel="stylesheet" href="assets/style.css?v=20261023b">
-  <style>
-    .services-home h2 { font-size: 44px; letter-spacing: -.04em; margin: 0 0 8px; }
-    .services-lead { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-    .services-grid div { background: #1b1c20; color: #fff; border-radius: 16px; padding: 20px; }
-    .services-grid b { display: block; font-size: 18px; margin-bottom: 6px; color: #f07a2e; }
-    .services-grid span { color: #c9cad0; font-size: 15px; }
-    @media (max-width: 980px) { .services-grid { grid-template-columns: 1fr; } .services-home h2 { font-size: 32px; } }
-  </style>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
   <header class="site-header">
@@ -45,7 +37,7 @@
       <a class="brand" href="index.html">AILUOHAI-TECH</a>
       <nav class="nav">
         <a href="index.html#products">Products</a>
-        <a href="test-platform.html">Test platform</a>
+        <a href="test-platform.html"><span class="home-long">Test platform</span><span class="home-short">Testing</span></a>
         <a href="downloads.html">Downloads</a>
         <a href="contacts.html">Contacts</a>
         <a class="lang" href="ru/index.html" hreflang="ru" lang="ru" title="Русская версия">RU</a>
@@ -53,73 +45,73 @@
     </div>
   </header>
 
-  <section class="hero">
-    <img src="img/LOdka.png" alt="AILUOHAI airboat" fetchpriority="high">
-    <div class="container hero-content">
-      <h1>Digital Dashboards and Engine Control Units for Airboats</h1>
-      <p>Building an airboat or upgrading an existing one? We design and integrate digital instrument panels, engine controllers and power systems for airboats, other watercraft and off-road vehicles.</p>
-      <div class="actions">
-        <a class="btn btn-dark" href="#products">View products</a>
-        <a class="btn btn-ghost" href="contacts.html?topic=Integration+into+my+platform#request">Check compatibility</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="products">
-    <div class="container">
-      <div class="product-row">
-        <div class="text copy">
-          <h2>Dash-6.8</h2>
-          <p>Marine instrument panel with a large readable interface, Wi‑Fi support, CAN integration and configurable screens for RPM, temperature, pressure, fuel and diagnostics.</p>
-          <a class="btn btn-dark" href="dash-6-8.html">View details</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="img/Dash6.8_1.png" alt="Dash-6.8" loading="lazy">
+  <main>
+    <section class="home-intro">
+      <div class="container home-stage">
+        <div class="home-copy">
+          <div class="home-label">Onboard systems</div>
+          <h1>Electronics<br>for airboats</h1>
+          <p>We design and build engine controllers and digital dashboards. We match the wiring and tune the system for your engine.</p>
+          <div class="home-links">
+            <a class="btn" href="#products">Explore products <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a href="contacts.html?topic=Integration+into+my+platform#request">Check compatibility</a>
           </div>
         </div>
-      </div>
-
-      <div class="product-row reverse">
-        <div class="text copy">
-          <h2>Cat-GDI4</h2>
-          <p>Dedicated engine control unit for airboats and special-purpose vessels, designed for harsh vibration, moisture and full integration with onboard electronics.</p>
-          <a class="btn btn-dark" href="ecu-cat-gdi4.html">View details</a>
+        <div class="home-boat">
+          <fieldset>
+            <legend>Airboat view</legend>
+            <input id="model" type="radio" name="boat" checked><label for="model">Model</label>
+            <input id="workshop" type="radio" name="boat"><label for="workshop">Workshop</label>
+            <div class="home-views">
+              <img src="img/boat-hero.webp" alt="3D airboat model" fetchpriority="high">
+              <img src="img/LOdka.png" alt="Airboat in the workshop" fetchpriority="low">
+            </div>
+          </fieldset>
         </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="img/GDI-4.png" alt="Cat-GDI4" loading="lazy">
+      </div>
+    </section>
+    <section class="container home-products" id="products">
+      <div class="home-heading">
+        <h2>Products</h2>
+        <a href="downloads.html">BrainBus and firmware <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="home-grid">
+        <a class="home-device" href="dash-6-8.html">
+          <div><img src="img/Dash6.8_1.png" alt="" loading="lazy"></div>
+          <h3>Dash-6.8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>Marine dashboard with CAN, Wi-Fi, custom screens and alerts.</p>
+        </a>
+        <a class="home-device" href="ecu-cat-gdi4.html">
+          <div><img src="img/GDI-4.png" alt="" loading="lazy"></div>
+          <h3>Cat-GDI4 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>Direct injection engine controller with automatic start and CAN diagnostics.</p>
+        </a>
+        <a class="home-device" href="ecu-cat-gdi8.html">
+          <div><img src="img/GDI-8-render.webp" alt="" loading="lazy"><span>In development</span></div>
+          <h3>Cat-GDI8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>V8 controller with eight direct and eight port injectors.</p>
+        </a>
+        <a class="home-device" href="cat-mpi8.html">
+          <div><img src="img/MPI-8.png" alt="" loading="lazy"></div>
+          <h3>Cat-MPI8 <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
+          <p>Multi-point injection controller with calibration through BrainBus.</p>
+        </a>
+      </div>
+    </section>
+    <section class="container">
+      <div class="home-lt">
+        <div>
+          <div class="home-label">Cat-GDI8 / Engines</div>
+          <h2>GM LT1 6.2 V8</h2>
+          <p>See how the harness fits the engine. Explore all 27 connectors on the interactive map and trace each circuit from pin to pin.</p>
+          <div class="home-links">
+            <a class="btn btn-dark" href="gdi8-engines.html">Engine overview <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a href="gdi8-lt1-pinout.html">Pinout and diagrams</a>
           </div>
         </div>
+        <img src="img/lt1/engine.webp" alt="Engine harness and Cat-GDI8 on the LT1" loading="lazy">
       </div>
-
-      <div class="product-row">
-        <div class="text copy">
-          <h2>Cat-GDI8</h2>
-          <p>Engine control unit for V8 engines with hybrid injection: 8 direct and 8 port injectors, four cam phasers, fast start and Ethernet setup through BrainBus. In development.</p>
-          <a class="btn btn-dark" href="ecu-cat-gdi8.html">View details</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="img/GDI-8-render.webp" alt="Cat-GDI8 enclosure with four 35-pin connectors" loading="lazy">
-          </div>
-        </div>
-      </div>
-
-      <div class="product-row reverse">
-        <div class="text copy">
-          <h2>Cat-MPI8</h2>
-          <p>Multi-point injection control unit for marine and special-purpose engines, built for stable operation, flexible calibration and integration with the full BrainBus ecosystem.</p>
-          <a class="btn btn-dark" href="cat-mpi8.html">View details</a>
-        </div>
-        <div class="media">
-          <div class="media-card">
-            <img src="img/MPI-8.png" alt="Cat-MPI8" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
   <section class="section services-home" id="services">
     <div class="container">
@@ -130,10 +122,11 @@
         <div><b>Integration into your platform</b><span>We fit our systems to your boat and engine and support you through setup and calibration.</span></div>
         <div><b>Development from scratch</b><span>Electronics designed for your airboat to your requirements.</span></div>
       </div>
-      <p><a class="btn btn-dark" href="contacts.html">Discuss your project</a> <a class="btn btn-light" href="test-platform.html">Our test platform</a></p>
+      <p class="home-links"><a class="btn btn-dark" href="contacts.html#request">Discuss your project</a> <a class="btn btn-light" href="test-platform.html">Our test platform</a></p>
     </div>
   </section>
 
+  </main>
   <footer class="footer" id="contact">
     <div class="container footer-grid">
       <div>
