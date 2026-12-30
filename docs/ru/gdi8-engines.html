@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GM LT1 6.2 · Атлас разъёмов — Cat-GDI8 — AILUOHAI-TECH</title>
+  <script>
+    if (/^#(J[123]|X\d+|T8[A-H]|B\d+[AB]?|C\d+|TMAP|Q38|G13-X1|M64-X1)(\/|$)/i.test(location.hash))
+      location.replace('gdi8-lt1-pinout.html' + location.search + location.hash);
+  </script>
+  <title>GM LT1 6.2 V8 · Моторный жгут — Cat-GDI8 — AILUOHAI-TECH</title>
   <!-- seo -->
-  <meta name="description" content="Выберите разъём жгута LT1 или найдите контакт по номеру. Нажмите на гнездо, чтобы увидеть назначение провода и перейти к другому концу цепи.">
+  <meta name="description" content="Как блок Cat-GDI8 подключается к GM LT1 на лодке. Двигатель, прокладка жгута и интерактивная карта разъёмов.">
   <link rel="canonical" href="https://ailuohai-tech.com/ru/gdi8-engines.html">
   <link rel="alternate" hreflang="en" href="https://ailuohai-tech.com/gdi8-engines.html">
   <link rel="alternate" hreflang="ru" href="https://ailuohai-tech.com/ru/gdi8-engines.html">
   <link rel="alternate" hreflang="x-default" href="https://ailuohai-tech.com/gdi8-engines.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AILUOHAI-TECH">
-  <meta property="og:title" content="GM LT1 6.2 · Атлас разъёмов — Cat-GDI8">
-  <meta property="og:description" content="Выберите разъём жгута LT1 или найдите контакт по номеру. Нажмите на гнездо, чтобы увидеть назначение провода и перейти к другому концу цепи.">
+  <meta property="og:title" content="GM LT1 6.2 V8 · Моторный жгут — Cat-GDI8">
+  <meta property="og:description" content="Как блок Cat-GDI8 подключается к GM LT1 на лодке. Двигатель, прокладка жгута и интерактивная карта разъёмов.">
   <meta property="og:url" content="https://ailuohai-tech.com/ru/gdi8-engines.html">
   <meta property="og:image" content="https://ailuohai-tech.com/img/og-gdi8.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,8 +32,8 @@
   <!-- /seo -->
   <link rel="stylesheet" href="../assets/style.css?v=20261023b">
   <link rel="stylesheet" href="../assets/lt1.css">
-  <script defer src="../assets/lt1-data.js"></script>
-  <script defer src="../assets/lt1.js"></script>
+  <link rel="stylesheet" href="../assets/lt1-story.css">
+  <script defer src="../assets/lt1-story.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,31 +50,47 @@
   </header>
 
 
-<main class="container atlas">
-  <div class="breadcrumbs"><a href="index.html">Главная</a> / <a href="ecu-cat-gdi8.html">Cat-GDI8</a> / Моторы</div>
-  <div class="at-head">
-    <h1>Моторы</h1>
-    <nav><a href="docs/index.html">Документация</a><a href="gdi8-pinout.html">Распиновка ЭБУ</a></nav>
-  </div>
-  <nav class="at-tabs"><a href="#LT1" aria-current="page">GM LT1 6.2 V8</a></nav>
-  <section id="LT1">
-    <h2>Атлас разъёмов</h2>
-    <p>Выберите разъём жгута LT1 или найдите контакт по номеру. Нажмите на гнездо, чтобы увидеть назначение провода и перейти к другому концу цепи.</p>
-    <details class="at-help"><summary>Как читать схему жгута A01</summary>
-      <p>Жгут соединяет J1, J2 и J3 с двигателем. J4 относится к другой части проводки. Штатные жгуты продолжаются за X106, X130, X160 и X161. Схема показывает гнёзда на разъёме жгута. При смене стороны каждый ряд отражается по горизонтали.</p>
-      <p>Серые гнёзда свободны в этой версии. Жёлтые требуют проверки. В обозначении BU/WH первый цвет синий, второй обозначает белую полосу. TP обозначает витую пару. В точке обжима выберите нужную ветвь. G-HA и G-HB — кольца катушек, G-EA и G-EB — кольца ЭБУ.</p>
-    </details>
-    <div class="at-layout">
-      <aside><label for="find">Поиск по 27 разъёмам</label>
-        <input id="find" type="search" placeholder="Катушка, X160, J1/22" autocomplete="off">
-        <nav id="picker" aria-label="Разъёмы"></nav>
-      </aside>
-      <article id="card" data-img="../img/lt1/">
-        <noscript>Для просмотра контактов включите JavaScript.</noscript>
-      </article>
+<main id="LT1">
+  <div class="lt-wrap">
+  <nav class="lt-nav container" aria-label="GM LT1">
+    <div><a href="ecu-cat-gdi8.html">Cat-GDI8</a> / Моторы / <b>GM LT1</b></div>
+    <a href="gdi8-engines.html" aria-current="page">Обзор</a>
+    <a href="gdi8-lt1-pinout.html">Распиновка и схемы</a>
+  </nav>
+  <section class="lt-stage lt-tour">
+    <div class="lt-screen">
+      <div class="lt-art">
+        <img src="../img/lt1/engine.webp" alt="GM LT1 с моторным жгутом и блоком Cat-GDI8" fetchpriority="high">
+        <img src="../img/lt1/transparent.jpg" alt="">
+        <img src="../img/lt1/harness.jpg" alt="">
+      </div>
+      <div class="lt-chapters">
+        <div>
+          <strong>CAT-GDI8 &nbsp; / &nbsp; GM GEN V</strong>
+          <h1>LT1 <span>6.2 V8</span></h1>
+          <p>Атмосферный V8 с непосредственным впрыском. На лодке впрыском, зажиганием и дросселем управляет наш блок Cat-GDI8.</p>
+          <div class="lt-spec"><b>455 л. с.<small>при 6 000 об/мин</small></b><b>617 Н·м<small>при 4 400 об/мин</small></b></div>
+          <a class="lt-source" href="https://www.chevrolet.com/performance-parts/crate-engines/lt-engines/lt1-engine">Характеристики штатного LT1 · Chevrolet ↗</a>
+        </div>
+        <div>
+          <strong>02 &nbsp; / &nbsp; CAT-GDI8</strong>
+          <h2>Подключение к двигателю</h2>
+          <p>Мы изготавливаем жгут по геометрии LT1. Три разъёма подключаются к ЭБУ, две ветви идут вдоль рядов катушек.</p>
+          <p>Заводские жгуты топливных реек и передней крышки остаются на месте. Подключаем их через X160, X161 и X106.</p>
+        </div>
+        <div>
+          <strong>03 &nbsp; / &nbsp; LT1 A01</strong>
+          <h2>Жгут для лодки</h2>
+          <p>Для речных и морских установок используем лужёную медь. Места обжима закрываем клеевой термоусадкой. Для каждой форсунки и каждого датчика детонации предусмотрена отдельная витая пара.</p>
+          <p>Перед первым пуском проверьте подключения и калибровку ЭБУ.</p>
+          <a class="lt-action" href="gdi8-lt1-pinout.html">Распиновка и схемы →</a>
+        </div>
+      </div>
+      <nav class="lt-steps" aria-label="Обзор"><button type="button"><small>01</small> Двигатель</button><button type="button"><small>02</small> Проводка</button><button type="button"><small>03</small> Жгут</button></nav>
+      <button class="lt-cad" type="button" aria-pressed="false" data-src="../img/lt1/cad.jpg">Исходная модель CAD</button>
     </div>
-    <p class="at-note">Предварительная схема A01. Перед подключением сверьте маркировку корпуса, ключи и назначение контактов с вашей версией ЭБУ и датчиков.</p>
   </section>
+  </div>
 </main>
 <footer class="footer" id="contact">
     <div class="container footer-grid">

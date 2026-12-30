@@ -26,7 +26,7 @@
   const input = $('#ds-q'), box = $('#ds-res'), root = document.body.dataset.root || '';
   if (input && window.DOCS_INDEX) {
     // The engine atlas lives outside the generated documentation tree.
-    const atlasPath = '../gdi8-engines.html';
+    const atlasPath = '../gdi8-lt1-pinout.html';
     if (!window.DOCS_INDEX.some(page => page.u === atlasPath)) {
       window.DOCS_INDEX.push({
         t: L('Моторы · GM LT1 6.2 · Атлас разъёмов', 'Engines · GM LT1 6.2 · Connector atlas'),

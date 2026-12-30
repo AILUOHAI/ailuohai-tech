@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GM LT1 6.2 · Connector atlas — Cat-GDI8 — AILUOHAI-TECH</title>
+  <script>
+    if (/^#(J[123]|X\d+|T8[A-H]|B\d+[AB]?|C\d+|TMAP|Q38|G13-X1|M64-X1)(\/|$)/i.test(location.hash))
+      location.replace('gdi8-lt1-pinout.html' + location.search + location.hash);
+  </script>
+  <title>GM LT1 6.2 V8 · Engine harness — Cat-GDI8 — AILUOHAI-TECH</title>
   <!-- seo -->
-  <meta name="description" content="Select a connector or search by pin number. Choose a cavity to see the wire function and follow the circuit to its other end.">
+  <meta name="description" content="Explore the GM LT1 marine installation with Cat-GDI8, harness routing and an interactive connector map.">
   <link rel="canonical" href="https://ailuohai-tech.com/gdi8-engines.html">
   <link rel="alternate" hreflang="en" href="https://ailuohai-tech.com/gdi8-engines.html">
   <link rel="alternate" hreflang="ru" href="https://ailuohai-tech.com/ru/gdi8-engines.html">
   <link rel="alternate" hreflang="x-default" href="https://ailuohai-tech.com/gdi8-engines.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AILUOHAI-TECH">
-  <meta property="og:title" content="GM LT1 6.2 · Connector atlas — Cat-GDI8">
-  <meta property="og:description" content="Select a connector or search by pin number. Choose a cavity to see the wire function and follow the circuit to its other end.">
+  <meta property="og:title" content="GM LT1 6.2 V8 · Engine harness — Cat-GDI8">
+  <meta property="og:description" content="Explore the GM LT1 marine installation with Cat-GDI8, harness routing and an interactive connector map.">
   <meta property="og:url" content="https://ailuohai-tech.com/gdi8-engines.html">
   <meta property="og:image" content="https://ailuohai-tech.com/img/og-gdi8.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,8 +32,8 @@
   <!-- /seo -->
   <link rel="stylesheet" href="assets/style.css?v=20261023b">
   <link rel="stylesheet" href="assets/lt1.css">
-  <script defer src="assets/lt1-data.js"></script>
-  <script defer src="assets/lt1.js"></script>
+  <link rel="stylesheet" href="assets/lt1-story.css">
+  <script defer src="assets/lt1-story.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,31 +50,47 @@
   </header>
 
 
-<main class="container atlas">
-  <div class="breadcrumbs"><a href="index.html">Home</a> / <a href="ecu-cat-gdi8.html">Cat-GDI8</a> / Engines</div>
-  <div class="at-head">
-    <h1>Engines</h1>
-    <nav><a href="docs/index.html">Documentation</a><a href="gdi8-pinout.html">ECU pinout</a></nav>
-  </div>
-  <nav class="at-tabs"><a href="#LT1" aria-current="page">GM LT1 6.2 V8</a></nav>
-  <section id="LT1">
-    <h2>Connector atlas</h2>
-    <p>Select a connector or search by pin number. Choose a cavity to see the wire function and follow the circuit to its other end.</p>
-    <details class="at-help"><summary>How to read the A01 harness diagram</summary>
-      <p>This harness connects J1, J2 and J3 to the engine. J4 is outside its scope. Factory sub-harnesses continue beyond X106, X130, X160 and X161. The diagram shows the harness connector. Changing sides mirrors each row horizontally.</p>
-      <p>Grey cavities are unused in this version. Amber indicates a pending check. BU/WH means blue with a white stripe. TP marks twisted pairs. At a splice, choose the branch to follow. G-HA and G-HB are coil ground rings. G-EA and G-EB are ECU ground rings.</p>
-    </details>
-    <div class="at-layout">
-      <aside><label for="find">Search 27 connectors</label>
-        <input id="find" type="search" placeholder="Coil, X160, J1/22" autocomplete="off">
-        <nav id="picker" aria-label="Connectors"></nav>
-      </aside>
-      <article id="card" data-img="img/lt1/">
-        <noscript>Enable JavaScript to view pin assignments.</noscript>
-      </article>
+<main id="LT1">
+  <div class="lt-wrap">
+  <nav class="lt-nav container" aria-label="GM LT1">
+    <div><a href="ecu-cat-gdi8.html">Cat-GDI8</a> / Engines / <b>GM LT1</b></div>
+    <a href="gdi8-engines.html" aria-current="page">Overview</a>
+    <a href="gdi8-lt1-pinout.html">Pinout and diagrams</a>
+  </nav>
+  <section class="lt-stage lt-tour">
+    <div class="lt-screen">
+      <div class="lt-art">
+        <img src="img/lt1/engine.webp" alt="GM LT1 with the engine harness and Cat-GDI8 ECU" fetchpriority="high">
+        <img src="img/lt1/transparent.jpg" alt="">
+        <img src="img/lt1/harness.jpg" alt="">
+      </div>
+      <div class="lt-chapters">
+        <div>
+          <strong>CAT-GDI8 &nbsp; / &nbsp; GM GEN V</strong>
+          <h1>LT1 <span>6.2 V8</span></h1>
+          <p>A naturally aspirated V8 with direct injection. In this marine installation, our Cat-GDI8 ECU controls injection, ignition and throttle.</p>
+          <div class="lt-spec"><b>455 hp<small>at 6,000 rpm</small></b><b>455 lb-ft<small>at 4,400 rpm</small></b></div>
+          <a class="lt-source" href="https://www.chevrolet.com/performance-parts/crate-engines/lt-engines/lt1-engine">Stock LT1 specifications · Chevrolet ↗</a>
+        </div>
+        <div>
+          <strong>02 &nbsp; / &nbsp; CAT-GDI8</strong>
+          <h2>Engine connections</h2>
+          <p>We build the harness to fit the LT1. Three plugs connect to the ECU and two branches follow the ignition coils on each bank.</p>
+          <p>The factory fuel rail and front cover harnesses stay in place. They connect through X160, X161 and X106.</p>
+        </div>
+        <div>
+          <strong>03 &nbsp; / &nbsp; LT1 A01</strong>
+          <h2>Marine harness</h2>
+          <p>For river and marine installations we use tinned copper and protect splices with adhesive-lined heat shrink. Each injector and knock sensor has its own twisted pair.</p>
+          <p>Check the wiring and ECU calibration before the first start.</p>
+          <a class="lt-action" href="gdi8-lt1-pinout.html">Pinout and diagrams →</a>
+        </div>
+      </div>
+      <nav class="lt-steps" aria-label="Overview"><button type="button"><small>01</small> Engine</button><button type="button"><small>02</small> Routing</button><button type="button"><small>03</small> Harness</button></nav>
+      <button class="lt-cad" type="button" aria-pressed="false" data-src="img/lt1/cad.jpg">Original CAD view</button>
     </div>
-    <p class="at-note">Preliminary A01 layout. Before wiring, check the housing markings, keying and pin assignments against your ECU and sensors.</p>
   </section>
+  </div>
 </main>
 <footer class="footer" id="contact">
     <div class="container footer-grid">
