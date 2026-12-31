@@ -160,6 +160,7 @@
       .onboard-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="assets/test-platform.css">
 </head>
 <body>
   <header class="site-header">
@@ -463,66 +464,6 @@
 
   <script>
   (function () {
-    // Each scroll section: the step on the reading line chooses the picture and label.
-    // In the stages section the orange line also fills up to the current stage, never past "now".
-    var sceneMq = window.matchMedia('(min-height: 360px)');
-    var narrowMq = window.matchMedia('(max-width: 980px)');
-    var sections = Array.prototype.slice.call(document.querySelectorAll('.story'));
-    var observers = [];
-
-
-    // Phones: picture and title are pinned on top, so the switch line sits one step below the picture.
-    function narrowMargin(sec) {
-      var vis = sec.querySelector('.story-visual');
-      var vh = window.innerHeight;
-      var bottom = parseFloat(getComputedStyle(vis).top) + vis.offsetHeight;
-      var line = Math.min(vh - 60, bottom + vh * 0.36);
-      return '-' + Math.round(line) + 'px 0px -' + Math.max(0, Math.round(vh - line - 40)) + 'px 0px';
-    }
-
-    function setup(sec) {
-      sec._story = null;
-      var steps = Array.prototype.slice.call(sec.querySelectorAll('.story-step, .stage'));
-      var pics = Array.prototype.slice.call(sec.querySelectorAll('.frame img'));
-      var label = sec.querySelector('.stage-label');
-      var fill = sec.querySelector('.tl-fill');
-      var now = sec.querySelector('.stage.now');
-
-      function dotY(stage) { return stage.offsetTop + parseFloat(getComputedStyle(stage, '::before').top) + 8; }
-      function fillTo(stage) {
-        if (!fill) return;
-        var upTo = now && steps.indexOf(stage) > steps.indexOf(now) ? now : stage;
-        fill.style.height = Math.max(0, dotY(upTo) - 8) + 'px';
-      }
-      function activate(step) {
-        steps.forEach(function (s) { s.classList.toggle('active', s === step); });
-        pics.forEach(function (p) { p.classList.toggle('on', p.dataset.img === step.dataset.img); });
-        label.textContent = step.dataset.label;
-        fillTo(step);
-      }
-
-      sec.classList.toggle('scene', sceneMq.matches);
-      if (!sceneMq.matches || !('IntersectionObserver' in window)) { if (now) fillTo(now); return; }
-      // Wide screens: assets/story.js picks the step by the picture.
-      if (!narrowMq.matches) { sec._story = { steps: steps, activate: activate }; activate(steps[0]); return; }
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) activate(e.target); });
-      }, { rootMargin: narrowMargin(sec) });
-      steps.forEach(function (s) { obs.observe(s); });
-      observers.push(obs);
-      activate(steps[0]);
-    }
-
-    function setMode() {
-      observers.forEach(function (o) { o.disconnect(); });
-      observers = [];
-      sections.forEach(setup);
-    }
-    setMode();
-    if (sceneMq.addEventListener) { sceneMq.addEventListener('change', setMode); narrowMq.addEventListener('change', setMode); }
-  })();
-
-  (function () {
     // Video: shows the YouTube preview; the player loads only after a click.
     Array.prototype.forEach.call(document.querySelectorAll('.video-slot[data-yt]'), function (slot) {
       var id = slot.dataset.yt;
@@ -538,7 +479,7 @@
   })();
   </script>
   <script src="assets/page-nav.js?v=20261022b"></script>
-  <script src="assets/story.js?v=20261022"></script>
+  <script src="assets/test-platform.js"></script>
   <a class="fab" href="contacts.html#request" title="Write to us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Write to us</span></a>
 </body>
 </html>
